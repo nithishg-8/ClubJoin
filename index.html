@@ -8,27 +8,62 @@
   <script src="app.js" defer></script>
 </head>
 <body>
-  <h1>ClubJoin</h1>
-  <p>Register to join a college club.</p>
-  <h2>Registration Form</h2>
-  <form id="registration-form" novalidate>
-    <label for="name">Name</label>
-    <input id="name" type="text" required>
-    <label for="department">Department</label>
-    <input id="department" type="text" required>
-    <label for="email">Email</label>
-    <input id="email" type="email" required>
-    <label for="club">Choose a club</label>
-    <select id="club" required>
-      <option value="">-- Select a club --</option>
-      <option value="Art Club">Art Club</option>
-      <option value="Coding Club">Coding Club</option>
-      <option value="Music Club">Music Club</option>
-    </select>
-    <button type="submit">Register</button>
-    <p id="message"></p>
-  </form>
-  <h2>Registered Students</h2>
-  <ul id="student-list"></ul>
+  <header class="top-bar">
+    <a class="logo" href="#">Club<span>Join</span></a>
+    <span class="campus-label">CAMPUS LIFE, TOGETHER</span>
+  </header>
+  <main>
+    <section class="welcome">
+      <p class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</p>
+      <h1>Find your people.<br><span>Find your club.</span></h1>
+      <p class="welcome-text">
+        Make new friends, try something different, and make the most of college.
+        Choose a club and sign up below!
+      </p>
+      <div class="club-ideas">
+        <span>🎨 Art</span>
+        <span>💻 Coding</span>
+        <span>🎵 Music</span>
+      </div>
+    </section>
+    <div class="content">
+      <section class="card">
+        <p class="eyebrow">GET INVOLVED</p>
+        <h2>Join a club</h2>
+        <p class="card-intro">Fill in your details to register.</p>
+        <form id="registration-form" novalidate>
+          <label for="name">Your name</label>
+          <input id="name" type="text" placeholder="e.g. Alex Morgan" required>
+          <label for="department">Department</label>
+          <input id="department" type="text" placeholder="e.g. Computer Science" required>
+          <label for="email">Email address</label>
+          <input id="email" type="email" placeholder="you@college.edu" required>
+          <label for="club">Choose a club</label>
+          <select id="club" required>
+            <option value="">Select a club</option>
+            <option value="Art Club">Art Club</option>
+            <option value="Coding Club">Coding Club</option>
+            <option value="Music Club">Music Club</option>
+          </select>
+          <p id="message" role="status"></p>
+          <button type="submit">Register now <span aria-hidden="true">→</span></button>
+        </form>
+      </section>
+      <section class="card student-card">
+        <div class="list-heading">
+          <div>
+            <p class="eyebrow">OUR COMMUNITY</p>
+            <h2>New members</h2>
+          </div>
+          <span class="people-icon" aria-hidden="true">✦</span>
+        </div>
+        <p class="card-intro">Students who have joined a club will appear here.</p>
+        <ul id="student-list">
+          <li class="empty-message">No registrations yet. Be the first!</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+  <footer>Made for students, by students <span>•</span> ClubJoin</footer>
 </body>
 </html>
