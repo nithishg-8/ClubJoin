@@ -1,43 +1,235 @@
+* {
+  box-sizing: border-box;
+}
 body {
-  max-width: 600px;
-  margin: 30px auto;
-  padding: 0 16px;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0 24px;
+  background: #edf4ee;
+  color: #23352a;
   font-family: Arial, sans-serif;
-  background-color: #f2f2f2;
+}
+.top-bar {
+  max-width: 1000px;
+  height: 76px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo {
+  color: #234b36;
+  font-size: 22px;
+  font-weight: bold;
+  text-decoration: none;
+}
+.logo span {
+  color: #6b9b70;
+}
+.campus-label,
+.eyebrow {
+  color: #65816b;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+}
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px 0 55px;
+}
+.welcome {
+  margin: 25px 0 38px;
+  text-align: center;
+}
+.welcome .eyebrow {
+  margin-bottom: 12px;
 }
 h1 {
-  color: #285d43;
+  margin: 0;
+  color: #234b36;
+  font-size: clamp(36px, 6vw, 56px);
+  line-height: 1.12;
 }
-form,
-#student-list {
-  padding: 20px;
-  background-color: white;
-  border: 1px solid #cccccc;
-  border-radius: 6px;
+h1 span {
+  color: #6b9b70;
+}
+.welcome-text {
+  max-width: 490px;
+  margin: 16px auto;
+  color: #68766b;
+  line-height: 1.6;
+}
+.club-ideas {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+.club-ideas span {
+  padding: 9px 14px;
+  border: 1px solid #dce8dd;
+  border-radius: 20px;
+  background: #f8fbf7;
+  color: #49624e;
+  font-size: 13px;
+}
+.content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+.card {
+  padding: 28px;
+  border: 1px solid #e4ebe3;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 8px 24px #25462e0d;
+}
+.card .eyebrow {
+  margin: 0 0 8px;
+}
+h2 {
+  margin: 0;
+  color: #284b35;
+  font-size: 23px;
+}
+.card-intro {
+  margin: 9px 0 20px;
+  color: #7a857c;
+  font-size: 14px;
 }
 label {
   display: block;
-  margin-top: 12px;
+  margin: 14px 0 6px;
+  color: #3e5142;
+  font-size: 13px;
+  font-weight: bold;
 }
 input,
 select {
   width: 100%;
-  margin-top: 5px;
-  padding: 8px;
-  box-sizing: border-box;
+  padding: 11px 12px;
+  border: 1px solid #d9e2d9;
+  border-radius: 6px;
+  background: #fcfdfb;
+  color: #26372a;
+  font: inherit;
+}
+input:focus,
+select:focus {
+  border-color: #6b9b70;
+  outline: 2px solid #6b9b7033;
 }
 button {
-  margin-top: 16px;
-  padding: 9px 16px;
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px;
   border: 0;
-  border-radius: 4px;
-  background-color: #285d43;
+  border-radius: 6px;
+  background: #356847;
   color: white;
   cursor: pointer;
+  font-size: 15px;
+  font-weight: bold;
+}
+button:hover {
+  background: #285539;
+}
+button span {
+  margin-left: 5px;
 }
 #message {
-  color: #b00020;
+  min-height: 18px;
+  margin: 8px 0 0;
+  color: #a53d35;
+  font-size: 13px;
 }
-li {
-  margin: 8px 0;
+#message.success {
+  color: #356847;
+}
+#message:empty {
+  display: none;
+}
+#message:not(:empty) {
+  margin-top: 12px;
+}
+#message:not(:empty) + button {
+  margin-top: 0;
+}
+.student-card {
+  background: #f9fbf8;
+}
+.list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.people-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 50%;
+  background: #e8f1e7;
+  color: #54825a;
+  font-size: 22px;
+}
+#student-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#student-list li {
+  margin-top: 10px;
+  padding: 12px;
+  border: 1px solid #e1e9e0;
+  border-radius: 7px;
+  background: white;
+  color: #415447;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+#student-list .empty-message {
+  padding: 17px 12px;
+  color: #7a857c;
+  text-align: center;
+}
+footer {
+  padding: 0 0 22px;
+  color: #7a857c;
+  font-size: 12px;
+  text-align: center;
+}
+footer span {
+  padding: 0 5px;
+  color: #6b9b70;
+}
+@media (max-width: 650px) {
+  body {
+    padding: 0 16px;
+  }
+  .content {
+    grid-template-columns: 1fr;
+  }
+  .card {
+    padding: 22px;
+  }
+  .welcome {
+    margin-top: 16px;
+  }
+}
+@media (max-width: 380px) {
+  .campus-label {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+  .club-ideas {
+    gap: 6px;
+  }
+  .club-ideas span {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
 }
