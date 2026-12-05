@@ -5,10 +5,8 @@ body {
   min-height: 100vh;
   margin: 0;
   padding: 0 24px;
-  background:
-    radial-gradient(ellipse at 10% 12%, #d5ebd9 0, transparent 32%),
-    radial-gradient(ellipse at 90% 85%, #f7dfc9 0, transparent 30%),
-    #f5f6ef;
+  background: linear-gradient(135deg, #c9e5f4 0%, #ded9f2 52%, #ccebd9 100%);
+  background-attachment: fixed;
   color: #23352a;
   font-family: Arial, sans-serif;
 }
