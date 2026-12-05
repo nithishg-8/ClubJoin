@@ -9,7 +9,6 @@
   --heading: "Manrope", "DM Sans", sans-serif;
   --body: "DM Sans", Arial, sans-serif;
 }
-
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--body); -webkit-font-smoothing: antialiased; }
