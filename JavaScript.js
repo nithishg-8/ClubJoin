@@ -4,6 +4,7 @@ const studentList = document.getElementById("student-list");
 const emailInput = document.getElementById("email");
 form.addEventListener("submit", function (event) {
   event.preventDefault();
+  message.className = "";
   const name = document.getElementById("name").value.trim();
   const department = document.getElementById("department").value.trim();
   const email = emailInput.value.trim();
@@ -22,7 +23,12 @@ form.addEventListener("submit", function (event) {
   }
   const student = document.createElement("li");
   student.textContent = `${name} - ${department} - ${email} - ${club}`;
+  const emptyMessage = document.querySelector(".empty-message");
+  if (emptyMessage) {
+    emptyMessage.remove();
+  }
   studentList.appendChild(student);
   message.textContent = "Registration successful!";
+  message.className = "success";
   form.reset();
 });
