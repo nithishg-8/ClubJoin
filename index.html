@@ -3,104 +3,32 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Find your campus community with ClubJoin.">
-  <title>ClubJoin | Find your people</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <script src="JavaScript.js" defer></script>
+  <title>ClubJoin - College Club Registration</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="#" aria-label="ClubJoin home"><span class="brand-icon">C</span> club<span>join</span></a>
-    <a class="header-link" href="#registration">Explore clubs <span aria-hidden="true">↗</span></a>
-  </header>
-  <main>
-    <section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="dot"></span> YOUR CAMPUS, YOUR COMMUNITY</p>
-        <h1>Find your<br>people<span class="period">.</span></h1>
-        <p class="hero-description">Big ideas start with the right people. Find a club that feels like you, and make this year count.</p>
-        <a class="text-link" href="#registration">Find your club <span aria-hidden="true">↓</span></a>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="sun"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <div class="person person-one"><span class="hair"></span><span class="body"></span></div>
-        <div class="person person-two"><span class="hair"></span><span class="body"></span></div>
-        <div class="art-card card-one"><span class="mini-icon">✳</span>Make<br>something</div>
-        <div class="art-card card-two"><span class="mini-icon heart">♡</span>Meet your<br>kind of people</div>
-        <span class="spark">✦</span><span class="art-caption">good things<br>happen together</span>
-      </div>
-      <p class="hero-note"><span>01</span> A little curiosity goes a long way.</p>
-    </section>
-    <section class="join-section" id="registration">
-      <div class="section-copy">
-        <p class="eyebrow">THE FIRST STEP IS YOURS</p>
-        <h2>Pick a passion.<br><span>Find your people.</span></h2>
-        <p>There's no wrong place to start. Choose what sounds fun, and take it from there.</p>
-        <div class="chips"><span>Creative minds</span><span>Big energy</span><span>Good causes</span></div>
-      </div>
-      <div class="form-card">
-        <p class="form-kicker">CLUB REGISTRATION</p>
-        <div class="form-title"><h3>Let's get you involved.</h3><span>01 <i>/ 01</i></span></div>
-        <p class="form-hint">Fill in your details and choose the club you'd like to join.</p>
-        <form id="registration-form" novalidate>
-          <div class="field-row">
-            <div class="field">
-              <label for="student-name">Your name</label>
-              <input id="student-name" name="name" type="text" placeholder="e.g. Alex Morgan" autocomplete="name" maxlength="80">
-              <small class="error" id="name-error"></small>
-            </div>
-            <div class="field">
-              <label for="department">Department</label>
-              <select id="department" name="department">
-                <option value="">Choose department</option>
-                <option>Computer Science</option><option>Electronics</option>
-                <option>Mechanical Engineering</option><option>Civil Engineering</option>
-                <option>Business &amp; Management</option><option>Arts &amp; Humanities</option>
-                <option>Other</option>
-              </select>
-              <small class="error" id="department-error"></small>
-            </div>
-          </div>
-          <div class="field">
-            <label for="email">College email</label>
-            <input id="email" name="email" type="email" placeholder="you@college.edu" autocomplete="email" maxlength="254">
-            <small class="error" id="email-error"></small>
-          </div>
-          <div class="field">
-            <label for="club">Choose a club</label>
-            <select id="club" name="club">
-              <option value="">Pick the one that speaks to you</option>
-              <option>Art &amp; Design</option><option>Coding &amp; Tech</option>
-              <option>Dance &amp; Music</option><option>Debate &amp; Public Speaking</option>
-              <option>Environment &amp; Sustainability</option><option>Photography</option>
-              <option>Robotics</option><option>Sports &amp; Fitness</option>
-              <option>Volunteering &amp; Community</option>
-            </select>
-            <small class="error" id="club-error"></small>
-          </div>
-          <button type="submit">Join the club <span aria-hidden="true">→</span></button>
-          <p class="privacy-note">✦ Your details stay on this device for this demo.</p>
-          <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
-        </form>
-      </div>
-    </section>
-    <section class="registrations">
-      <div class="list-heading">
-        <div><p class="eyebrow">OUR CAMPUS COMMUNITY</p><h2>New faces, <span>new stories.</span></h2></div>
-        <span class="member-count" id="member-count" aria-live="polite">0 members</span>
-      </div>
-      <div class="registration-list" id="registration-list" aria-live="polite">
-        <div class="empty-state" id="empty-state"><span>✳</span><strong>Your community starts here.</strong><p>Be the first to join a club!</p></div>
-      </div>
-    </section>
-  </main>
-  <footer class="site-footer">
-    <a class="brand" href="#"><span class="brand-icon">C</span> club<span>join</span></a>
-    <p>Made for curious minds and campus-kind people.</p>
-    <span class="footer-label">CAMPUS LIFE, TOGETHER</span>
-  </footer>
+  <h1>ClubJoin</h1>
+  <p>Register to join a college club.</p>
+  <h2>Registration Form</h2>
+  <form id="registration-form" novalidate>
+    <label for="name">Name</label>
+    <input id="name" type="text" required>
+    <label for="department">Department</label>
+    <input id="department" type="text" required>
+    <label for="email">Email</label>
+    <input id="email" type="email" required>
+    <label for="club">Choose a club</label>
+    <select id="club" required>
+      <option value="">-- Select a club --</option>
+      <option value="Art Club">Art Club</option>
+      <option value="Coding Club">Coding Club</option>
+      <option value="Music Club">Music Club</option>
+    </select>
+    <button type="submit">Register</button>
+    <p id="message"></p>
+  </form>
+  <h2>Registered Students</h2>
+  <ul id="student-list"></ul>
 </body>
 </html>
